@@ -1,42 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>blog</title>
-        <style>
-            header{
-                background-color: #183c63;
-                color: #ffffff;
-                text-align: center;
-                max-width: 800px;
-                margin: 0 auto;
-                padding: 16px;
-            }
 
-            main{
-                background-color: #ffffff;
-                color: #183c63;
-                max-width: 800px;
-                margin: 0 auto;
-            }
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>blog</title>
+    <style>
+        header {
+            background-color: #183c63;
+            color: #ffffff;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 16px;
+        }
 
-            img{
-                width: 80px;
-                height: 80px;
-            }
-        </style>
-    </head>
-    <body>
-        <header> 
-            <h1>Meu blog tech</h1>
-            <p>Vou compartilhar conhecimentos sobre tecnologia e programação.</p>
-        </header>
-        <main>
-            <img src="imagem-blog.jpeg" alt="Um emblema circular de metal brilhante em tons de azul e laranja, apresentando um escudo de cibersegurança com símbolos de código de programação { / } em seu núcleo, está posicionado centralmente sobre um fundo de placa de circuito eletrônico de alta tecnologia. O escudo é formado por circuitos azuis brilhantes que também formam um grande ícone de seta apontando para cima e para a direita, indicando crescimento ou proteção de dados. A borda externa do emblema é um aro circular metálico com pequenos pontos de LED brilhantes e mais detalhes de circuitos. O fundo da placa de circuito é complexo, com microchips e traços visíveis, e tem um padrão quadriculado de transparência sutil sobreposto. A iluminação geral é um neon azul e laranja intenso, criando um efeito de brilho.">
+        main {
+            background-color: #ffffff;
+            color: #183c63;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        img {
+            width: 80px;
+            height: 80px;
+        }
+
+        article {
+            display: flex;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Meu blog tech</h1>
+        <p>Vou compartilhar conhecimentos sobre tecnologia e programação.</p>
+    </header>
+    <main>
+        <img src="imagem-blog.jpeg"
+            alt="Logotipo conceitual de tecnologia e educacao: um livro aberto de onde emerge um cérebro digital brilhante, cercado por ícones de Wi-Fi, circuitos e lâmpada de ideia. Cores em tons de azul e branco.">
+
+        <div>
             <h2>Meu primeiro post</h2>
-            <p>Por: Maria Gabriela</p>
-            <p>Boas-vindas ao meu novo blog! Aqui vou compartilhar dicas de programação e curiosidades da area da tecnologia.</p>
-        </main>
-    </body>
+            <p class="artigo-autor">Por: Marcelo Paludetto</p>
+            <p>Boas-vindas ao meu novo blog! Aqui vou compartilhar dicas de programação
+                e curiosidades da área de tecnologia.</p>
+            <button>❤️<span>0</span></button>
+            <button>��<span>0</span></button>
+        </div>
+
+        <img src="imagem-blog.png"
+            alt="Logotipo conceitual de tecnologia e educacao: um livro aberto de onde emerge um cérebro digital brilhante, cercado por ícones de Wi-Fi, circuitos e lâmpada de ideia. Cores em tons de azul e branco.">
+
+        <div>
+            <h2>Meu primeiro post</h2>
+            <p class="artigo-autor">Por: Marcelo Paludetto</p>
+            <p>Boas-vindas ao meu novo blog! Aqui vou compartilhar dicas de programação
+                e curiosidades da área de tecnologia.</p>
+            <button>❤️<span>0</span></button>
+            <button>��<span>0</span></button>
+        </div>
+    </main>
+</body>
+
+<script>
+        const botoes = document.querySelectorAll("button");
+
+        botoes.forEach(function (botao) {
+            let curtiu = false;
+            const contador = botao.querySelector("span");
+
+            botao.addEventListener("click", function () {
+                if (curtiu) {
+                    contador.textContent = Number(contador.textContent) - 1;
+                    curtiu = false;
+                } else {
+                    contador.textContent = Number(contador.textContent) + 1;
+                    curtiu = true;
+                }
+            });
+        });
+</script>
 </html>
